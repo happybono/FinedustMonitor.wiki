@@ -18,6 +18,18 @@ Operations such as stone crushing, coal grinding, rotary kilning in cement indus
 ### pm 2.5<br>
 This is a result of fine particles produced from all types of combustion, including motor vehicles, thermal power plants, residential wood burning, forest fires, agricultural burning and other industrial processes. pm 2.5 limit for 24-hour average is 35㎍/㎥.
 
+
+## Nova PM Sensor SDS011 
+Nova PM Sensor SDS011 can measure the air quality very accurately by measuring air particles or dust based on laser detection.
+
+### Specifications
+* Voltage: 4.7 - 5.3V DC (5V DC with <20mV ripple advised)
+* Power consumption: 70mA ±10mA (in operation), <4mA (laser and fan sleep mode)
+* Measuring range: 0.0-999.9 μg/m3
+* PM2.5 and PM10 output <br>
+
+See manufacturer site for more information.
+
 ## Getting to know NodeMCU and its DEVKIT board
 ### What is NodeMCU (ESP8266)
 The NodeMCU (Node MicroController Unit) is an open source software and hardware development environment that is built around a very inexpensive System-on-a-Chip (SoC) called the ESP8266. The ESP8266, designed and manufactured by Espressif Systems, contains all crucial elements of the modern computer: CPU, RAM, networking (wifi), and even a modern operating system and SDK. When purchased at bulk, the ESP8266 chip costs only $2 USD a piece. That makes it an excellent choice for IoT projects of all kinds.
