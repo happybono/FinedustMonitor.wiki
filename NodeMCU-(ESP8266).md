@@ -9,10 +9,10 @@ Borrowing a page from the successful playbooks of Arduino or a Raspberry Pi, the
 An open source ESP8266 firmware that is built on top of the chip manufacturer’s proprietary SDK. The firmware provides a simple programming environment based on eLua (embedded Lua), which is a very simple and fast scripting language with an established developer community. For new comers, the Lua scripting language is easy to learn.
 A DEVKIT board that incorporates the ESP8266 chip on a standard circuit board. The board has a built-in USB port that is already wired up with the chip, a hardware reset button, wifi antenna, LED lights, and standard-sized GPIO (General Purpose Input Output) pins that can plug into a bread board. Figure 1 shows the DEVKIT board, and Figure 2 shows the schema of its pins.
 
-![nodemcu_amica.jpg](https://happybono.files.wordpress.com/2020/01/nodemcu_amica.jpg)
+![nodemcu_amica.jpg](https://happybono.files.wordpress.com/2020/01/nodemcu_amica.jpg)<br>
 Figure 1. The NodeMCU DEVKIT board
 
-![nodemcu_pinmap.png](https://happybono.files.wordpress.com/2020/01/nodemcu_pinmap.png)
+![nodemcu_pinmap.png](https://happybono.files.wordpress.com/2020/01/nodemcu_pinmap.png)<br>
 Figure 2. The NodeMCU pin schema 
 
 The NodeMCU DEVKIT board that comes preloaded with the firmware can be purchased for $8 USD a piece, which makes it a very economical device for prototyping and even for production use.
