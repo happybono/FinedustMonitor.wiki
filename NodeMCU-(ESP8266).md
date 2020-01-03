@@ -15,4 +15,5 @@ Figure 1. The NodeMCU DEVKIT board
 ![nodemcu_pinmap.png](https://happybono.files.wordpress.com/2020/01/nodemcu_pinmap.png)<br>
 Figure 2. The NodeMCU pin schema 
 
+<br>
 The NodeMCU DEVKIT board that comes preloaded with the firmware can be purchased for $8 USD a piece, which makes it a very economical device for prototyping and even for production use.
