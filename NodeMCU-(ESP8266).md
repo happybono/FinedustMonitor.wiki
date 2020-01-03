@@ -8,13 +8,3 @@ Borrowing a page from the successful playbooks of Arduino or a Raspberry Pi, the
 
 An open source ESP8266 firmware that is built on top of the chip manufacturer’s proprietary SDK. The firmware provides a simple programming environment based on eLua (embedded Lua), which is a very simple and fast scripting language with an established developer community. For new comers, the Lua scripting language is easy to learn.
 A DEVKIT board that incorporates the ESP8266 chip on a standard circuit board. The board has a built-in USB port that is already wired up with the chip, a hardware reset button, wifi antenna, LED lights, and standard-sized GPIO (General Purpose Input Output) pins that can plug into a bread board. Figure 1 shows the DEVKIT board, and Figure 2 shows the schema of its pins.
-
-### Step 1: Choosing and setting up the hardware for our IoT device
-
-### Step 2: Reading sensor data
-
-### Step 3: Connecting our IoT device to ThingSpeak or Plaive
-
-### Step 4: Sending the data to ThingSpeak or Plaive and analyzing the data
-
-### Conclusion
