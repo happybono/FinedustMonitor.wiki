@@ -89,6 +89,10 @@ void loop() {
 <br>
 
 ### Step 3: Connecting our IoT device to ThingSpeak or Plaive
+In my previous Wiki article, I described how to set up IoT projects on ThingSpeak Data-analysis Platform. Please follow the instructions in that article to setup an IoT project in your ThingSpeak account and create API key for your device.
+
+In the FinedustMonitor.ino, we will first assign the device ID and access token that was created from ThingSpeak Data-analysis Platform to this device. This code segment must be customized for each device. 
+
 #### FineDustMonitorWithGPS.ino
 ```cpp
 char* ssid = "";
@@ -96,7 +100,14 @@ char* password = "";
 String api_key = "";
 //#define PLAIVE_SERVER_ENABLE
 #define THINGSPEAK_SERVER_ENABLE
+```
+<br>
 
+### Step 4: Sending the data to ThingSpeak IoT Platform and analyzing the data
+After the device is connected, it can send messages to the ThingSpeak IoT service. 
+
+#### FineDustMonitorWithGPS.ino
+```cpp
 //서버에 데이터 보내기 (Sending collected data to server.)
 void do_interval() {
   if (wifi_ready) {
@@ -114,7 +125,32 @@ void do_interval() {
 ```
 <br>
 
-### Step 4: Sending the data to ThingSpeak or Plaive and analyzing the data
+#### wifi.ino
+```cpp
+#include <ESP8266WiFi.h>
+
+boolean connect_ap(char* ssid, char* password) {
+  int count = 60;                          // 최대 60 회 연결 시도 중 wifi 연결하면 성공, 아니면 실패
+  Serial.println();
+  Serial.print("connecting to ");
+  Serial.println(ssid);
+  WiFi.begin(ssid, password);
+  while (WiFi.status() != WL_CONNECTED) {
+    delay(500);
+    Serial.print(".");
+    //wifi_oled(count);
+    if (!count--) {
+      Serial.print("\nNO WIFI");
+      return(false);
+    }
+  }
+  Serial.print("\n Got WiFi, IP address: ");
+  Serial.println(WiFi.localIP()); 
+  return(true);
+}
+```
+<br>
+
 #### server.ino
 ```cpp
 const char* host_plaive = "data.plaive.10make.com";  
