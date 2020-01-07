@@ -1,5 +1,7 @@
 ### Step 1: Choosing and setting up the hardware for our IoT device
-You may choose from a variety of sensors. The website AQICN has some good reviews for these sensors. The cheaper ones all work the same way: They have an infrared light source (LED or laser) and a light detector diametrically positioned across an air chamber. The detector measures light scattered by the fine dust or smog particulates in the air chamber, although, accuracy may varies, depends on the sensor models and price.
+The physics process is called Mie scattering. It works on dust particulates that are bigger than 1/10 of the infrared light wavelength. So, the device can only measure particulates above a certain size. Most commercial sensors can measure particulates above 1um (1 micrometer) in size, which should provide readings for densities of PM2.5 (PM is Particulate Matter, which means particulates that are smaller than 2.5um in size). The accuracy of such inexpensive sensors is subject to a lot of debate. But, in general, they are considered fairly accurate, especially indoors.(There is even a PhD dissertation done on this topic!)
+
+For air quality sensors, You may choose from a variety of sensors. The website AQICN has some good reviews for these sensors. The cheaper ones all work the same way: They have an infrared light source (LED or laser) and a light detector diametrically positioned across an air chamber. The detector measures light scattered by the fine dust or smog particulates in the air chamber, although, accuracy may varies, depends on the sensor models and price.
 
 For this project, I chose to use the Nova PM Sensor SDS011 air quality sensor. <br>
 ![pm2.5_sensor_sds011.jpg](https://happybono.files.wordpress.com/2020/01/pm2.5_sensor_sds011.jpg)
