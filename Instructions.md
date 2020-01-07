@@ -6,13 +6,186 @@ For this project, I chose to use the Nova PM Sensor SDS011 air quality sensor. <
 
 The sensor module requires 4 wires at least in order to operate properly : two for power supply and two for data. The power wires (GND and VCC) connect to the GND and Vin PINs on the NodeMCU board, as they draw 5V power from the NodeMCU. The data wire connects to two digital PINs on the NodeMCU. I choose to connect to [D0] and [D1]. The wiring is shown in The assembled prototype device with power source. above (the wire colors refer to the wires coming out of the air quality sensor the photo which located at the top).
 The NodeMCU board can be powered by using a regular Micro-USB connection. So, I attached a rechargeable USB portable battery to the prototype as power source.
-
+<br>
+<br>
 ### Step 2: Reading sensor data
 The data output from the sensor is a waveform with random peaks and troughs. Every peak indicates that the sensor has detected Particulate Matter (PM) greater than 1um in size.
 To read PM level from the sensor, the NodeMCU application needs to compute Lo Pulse Occupancy time (LPO time) in a given time unit. It needs to determine how much time (percentage) the data wire is in the low voltage state. The LPO value can then be converted to particulates per liter of air (or particulate mass per m³) using a response curve given in the product specification.
+<br> 
+<br>
+#### dust.ino 
+```cpp
+int stat = 1;
+int cnt = 0;
+char buf[10];
+
+void do_dust(char c, void (*function)(int, int)) {
+    //Serial.print("stat="+ String(stat) +", "+ "cnt="+ String(cnt) +" ");
+    //Serial.print(c, HEX);
+    //Serial.println(" ");
+
+    if (stat == 1) {
+       if (c == 0xAA) stat = 2;
+    } else
+    if (stat == 2) {
+       if (c == 0xC0) stat =3;
+       else stat = 1;
+    } else
+    if (stat == 3) {
+       buf[cnt++] = c;
+       if (cnt == 7) stat = 4;
+    } else
+    if (stat == 4) {
+       if (c == 0xAB) {
+          //check checusum
+          stat = 1;
+       }
+       else {
+          //Serial.println("Eh? wrong tailer");
+       }
+       cnt = 0;
+       int pm25 = buf[0] + 256*buf[1];
+       int pm10 = buf[2] + 256*buf[3];
+       function(pm25, pm10);
+    }
+}
+```
+<br>
+
+#### FineDustMonitorWithGPS.ino
+```cpp
+#include <SoftwareSerial.h>
+#include "RunningMedian.h"
+
+RunningMedian pm25s = RunningMedian(19);
+RunningMedian pm10s = RunningMedian(19);
+
+SoftwareSerial ss(12, 13);
+SoftwareSerial dust(D1, D0, false, 256);
+
+void loop() {
+  while (dust.available() > 0) {
+    do_dust(dust.read(), got_dust);
+    yield();                                          //loop 에서 while 문을 사용하는 경우 yield 를 포함해주어야 합니다.
+
+  //Serial.println(map_x);
+  //Serial.print("pm 25 : ");
+  //Serial.println(int(pm25s.getMedian()));
+
+  if (millis() > mark) {//one minute(60000) interval
+    mark = millis() + 60000;
+    got_interval = true;
+  }
+
+  if (got_interval) {
+    got_interval = false;
+    do_interval();
+  }
+  yield();
+}
+```
+<br>
 
 ### Step 3: Connecting our IoT device to ThingSpeak or Plaive
+#### FineDustMonitorWithGPS.ino
+```cpp
+char* ssid = "";
+char* password = "";
+String api_key = "";
+//#define PLAIVE_SERVER_ENABLE
+#define THINGSPEAK_SERVER_ENABLE
+
+//서버에 데이터 보내기 (Sending collected data to server.)
+void do_interval() {
+  if (wifi_ready) {
+#ifdef PLAIVE_SERVER_ENABLE
+    do_server_plaive(api_key, int(pm25s.getMedian()), int(pm10s.getMedian()), get_temperature(), s_map_x, s_map_y);
+#else
+#ifdef THINGSPEAK_SERVER_ENABLE
+    do_server_thingspeak(api_key, int(pm25s.getMedian()), int(pm10s.getMedian()), get_temperature(), s_map_x, s_map_y, status);
+#else
+    do_server_default(api_key, int(pm25s.getMedian()), int(pm10s.getMedian()), get_temperature(), s_map_x, s_map_y);
+#endif
+#endif
+  }                                                    //wifi is ok
+}
+```
+<br>
 
 ### Step 4: Sending the data to ThingSpeak or Plaive and analyzing the data
+#### server.ino
+```cpp
+const char* host_plaive = "data.plaive.10make.com";  
+const char* host_thingspeak = "api.thingspeak.com";
+const char* host_default = "finedustapi.10make.com";
+
+const int httpPort = 80;
+
+#include <ESP8266WiFi.h>
+#include <WiFiClient.h>
+WiFiClient client;
+String data;
+String contentType;
+
+void do_server_plaive(String api_key,int pm25, int pm10, float temperature, String map_x, String map_y) {
+
+  data = "api_key="+ String(api_key) + "&field1=" + String(pm25) + "&field2=" + String(pm10) + "&field3=" + String(temperature) + "&field4=" + String(map_x) + "&field5=" + String(map_y);
+  //contentType= "application/x-www-form-urlencoded";
+
+  //서버 통신 공식 client.println 을 사용하여야 합니다.
+  if(client.connect(host_plaive,httpPort)){
+    Serial.println("connected");
+    client.print("GET /insert.php?");
+    client.print(data); 
+    client.println(" HTTP/1.1");
+    client.println("Host: " + String(host_plaive)); // SERVER ADDRESS HERE AS WELL
+    client.println("Cache-Control: no-cache");
+    //client.println("Content-Type: application/xE-www-form-urlencoded"); 
+    //client.print("Content-Length: "); 
+    //client.println(data.length()); 
+    client.println("Connection: close");
+    client.println(); 
+    //client.print(data); 
+  }
+    
+  //서버 통신이 되지 않으면
+  else{
+    Serial.println("connection failed: ");
+    return;
+  }
+}
+
+void do_server_thingspeak(String api_key,int pm25, int pm10, float temperature, String map_x, String map_y, String status) {
+
+  data = "api_key=" + String(api_key) + "&field1=" + String(pm25) + "&field2=" + String(pm10) + "&field3=" + String(temperature) + "&field4=" + String(map_x) + "&field5=" + String(map_y) + "&status=" + String(status);
+  //contentType= "application/x-www-form-urlencoded";
+
+  //서버 통신 공식 client.println 을 사용하여야 합니다.
+  if(client.connect(host_thingspeak,httpPort)){
+    Serial.println("connected");
+    client.print("GET /update?");
+    client.print(data); 
+    client.println(" HTTP/1.1");
+    client.println("Host: " + String(host_thingspeak)); // SERVER ADDRESS HERE AS WELL
+    client.println("Cache-Control: no-cache");
+    
+    //client.println("Content-Type: application/xE-www-form-urlencoded"); 
+    //client.print("Content-Length: "); 
+    //client.println(data.length()); 
+    client.println("Connection: close");
+    client.println();
+     
+    //client.print(data); 
+  }
+    
+  //서버 통신이 되지 않으면
+  else{
+    Serial.println("connection failed: ");
+    return;
+  }
+}
+```
+<br>
 
 ### Conclusion
+In this article, I discussed how to build an IoT air quality sensor using the NodeMCU hardware board and development kit, and then connect the device to ThingSpeak or Plaive Service. The ThingSpeak IoT Platform provides an easy-to-use hosted service to aggregate and manage data from IoT devices.
