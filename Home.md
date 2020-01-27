@@ -7,7 +7,7 @@ Air pollution is one of the most significant threats to human health in the mode
 One of the most interesting ways to combat smog is to monitor air quality yourself. In this article, I will show you that for less than $35, you can build a NodeMCU-based air quality monitor device (see The assembled prototype device with power source.). Since the device has its own power source (the portable battery), it can be placed anywhere there is WIFI signal. I typically place it in a room to monitor indoor air, or next to an open window to monitor outdoor air. It is not only a science project, but also a potential game changer for healthcare (including public health research), as we can now track an individual’s accurate exposure to smog and study how it correlates with health problems.
 
 #### The assembled prototype device with power source.
-
+![Fine Dust Monitor Kit](https://7nh3ug.bn.files.1drv.com/y4mBqLNxKCW8bqrA1lT7NENmfyxNt0JEJBZKLOQLc-z6zHMOjZNUtDfAnE52yt3wKeJXLnhaigK1ItAKdYM54vEpb43YaSE5AV6GxFFeU1X6LV92t72iYxgXr4SyKm7xXa7ZheQAagKUF1dJruIAl9a8Mj1hmh8EvZ7Gb0yh2LCnC1OjjHrJEi4oEMr8cW0aFRI70Uxuukt0xeB4ZhvHP5Shw?width=2736&height=1541&cropmode=none)
 
 ## Particulate matter
 High concentrations of dust or PM is a serious health concern. pm 2.5 is less than 2.5 microns in diameter, and pm 10.0 is less than 10 microns in diameter. This means, a pm 10.0 report includes pm 2.5 as well. Both these particles are much smaller than a human hair, which is about 70 microns in width.
