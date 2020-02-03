@@ -12,7 +12,7 @@
 5. Login to your e-mail account and access to your mailbox. Click the unique link provided in the e-mail message to finish verifying your email address. 
 ![ThingSpeak-SignUp-004](https://wksc3q.bn.files.1drv.com/y4mC4wKCfiRkD_ML8kE24hXyt19yB75OHJKO2ZAN9Ywlps-s8KoR3ZjLMqS3phcl3a_xO17VLioMrb8tEvdvCk4idETYjzT4WCFUA3dO62cVsgTOprBldU0Yhxnib3lbPmbK2ysHavI7zkyIVpLHBxDDagXWfeMVi3bFzDYoaPRoHwvhYRMN5gX2RzepcTlzAyUUS_YlK2l3YqErZCEC1WjTA?width=2736&height=1824&cropmode=none)
 
-6. The web page which then launches will confirm you verified e-mail address successfully.
+6. The web page which then launches will confirm you have verified your e-mail address successfully.
 ![ThingSpeak-SignUp-005](https://h0am9q.bn.files.1drv.com/y4mjYrxo09KpD8jYwHrU2R9VxTCpOJZOK44kgnF41pxGtaDiFPxTXF7ttw8Gkuuk1wisqSa41kwSU43TuI4OoMVSh9aDzPh37yXR2oJML0R73QXA970G15PKBLUI_13cnwUYdGiIk5eWhmRzpcuFJBaN1hJchKDg4OIURVUXqEJBIH36OxpOE9aV4UutQHjWaI20w9fgieTJODX39t7CzJ9cQ?width=2736&height=1824&cropmode=none)
 
 7. Please click [Continue] button located at the bottom.
