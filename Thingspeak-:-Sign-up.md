@@ -18,7 +18,7 @@
 7. Please click [Continue] button located at the bottom.
 ![ThingSpeak-SignUp-006](https://irtnma.bn.files.1drv.com/y4mBAnphXZowebU_3xHhY4ltsIl6PfwxVopIAXtnLY1wcF4SiNIBNUCQWHB4_5ztAad3wTzdMrpQI6mgMAxsht99MWn0eYwbq18YQgjivYifhK5wsJbrwHuyzNzk-HlJV2KOMburNIGaULS6LCUiXN77NIEv3cLTAub352aulI0P4Bcfb2_cA3mcryI9WySf37mOKIL16nms4rFHcWpgDRcmw?width=2736&height=1824&cropmode=none)
 
-8. Please read through the password requirements, and enter a password that matches the conditions.
+8. Please read through the password requirements, and enter a password that matches the criteria.
 ![ThingSpeak-SignUp-007](https://7nhpug.bn.files.1drv.com/y4mG8SO4VrHldLKfc0lBtjmZjKZ_7Birj-Lp8ks9huM9Jed7PVcarUXp32lhqSBK6zIWBI4luAO9DoWR8NwhKuCpDKFgy9hJd2sQ1qVoPG1yjLa5rJNTVCa4kXj7qFwNKSqlLIXWJHTZgBr1reCJYmR9PH_dYH1zxbgANvd1tnP37cqEhmDKRImiX47f2AsrAqzFHxKTNxinQr-JTiA8zMQoA?width=2736&height=1824&cropmode=none)
 
 9. You have signed up in the ThingSpeak Website successfully.
