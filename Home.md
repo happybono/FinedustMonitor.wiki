@@ -51,7 +51,7 @@ It is worth also mentioning larger particles (above 10µm). These sized particle
 
 
 ### pm 10.0<br>
-Operations such as stone crushing, coal grinding, rotary kilning in cement industry and dust on road stirred by moving vehicles can increase pm 10.0 levels. pm 10.0 limit for 24-hour average is 150㎍/㎥.
+Operations such as stone crushing, coal grinding, rotary kilning in cement industry and dust on road stirred by moving vehicles can increase pm 10.0 levels. pm 10.0 limit for 24-hour average is 150 ㎍ / ㎥.
 
 ### pm 2.5<br>
 This is a result of fine particles produced from all types of combustion, including motor vehicles, thermal power plants, residential wood burning, forest fires, agricultural burning and other industrial processes. pm 2.5 limit for 24-hour average is 35 ㎍ / ㎥.
