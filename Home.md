@@ -40,7 +40,7 @@ As a result of the damaging health effects from PM 10.0 and PM 2.5 the WHO recom
             <td>20 ㎍ / ㎥ Annual Mean </td>
         </tr>
         <tr>
-            <td>50 ㎍ / ㎥ Annual Mean</td>
+            <td>50 ㎍ / ㎥ 24 hour Mean</td>
         </tr>
     </tbody>
 </table>
